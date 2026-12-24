@@ -47,6 +47,9 @@ nav .dads-horizontal-menu{border:0;white-space:nowrap;width:max-content}
 .deck+.dads-list{margin-top:16px}
 .src{color:var(--color-neutral-solid-gray-600);font-size:.875rem;white-space:nowrap}
 .deck iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/10;border:1px solid var(--color-neutral-solid-gray-420);margin-top:12px}
+/* SlideShare は 4:3 のスライドの下に操作バー(約50px)が付く */
+.deck{container-type:inline-size}
+.deck iframe[src*="slideshare"]{aspect-ratio:auto;height:calc(min(100cqw,640px)*.75 + 52px)}
 
 .talks{background:var(--color-neutral-solid-gray-50)}
 .talks .dads-table__table{width:100%;background:var(--color-neutral-white)}
