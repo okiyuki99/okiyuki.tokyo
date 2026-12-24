@@ -1,0 +1,84 @@
+/* 余白・配置とカードだけを定義。部品は dads/(デジタル庁デザインシステム公式CSS、無改変)を使用。
+   色・角丸・文字サイズは DADS のトークンと規定値に合わせている */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-neutral-white);color:var(--color-neutral-solid-gray-800);font-size:1rem;line-height:1.7;letter-spacing:.02em;overflow-x:clip;overflow-wrap:anywhere}
+.in{max-width:1120px;margin:auto}
+.band{padding:64px max(5vw,16px)}
+p{margin:0;max-width:45em}
+img,svg{max-width:100%}
+.dads-heading__heading{word-break:auto-phrase}
+h2.dads-heading__heading{color:var(--color-neutral-solid-gray-900)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;z-index:9;background:var(--color-primitive-yellow-300);padding:8px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--color-neutral-white);border-bottom:1px solid var(--color-neutral-solid-gray-420);padding:0 max(5vw - 20px,0px)}
+nav .in{max-width:1160px;overflow-x:auto}
+nav .dads-horizontal-menu{border:0;white-space:nowrap;width:max-content}
+
+.hero p.lead{margin:24px 0 32px;max-width:none;font-size:1.125rem;line-height:1.6}
+.hero .kana{display:block;margin-top:4px;font-size:1.5rem;line-height:1.5}
+
+.sec{margin-bottom:40px}
+.about{border-top:1px solid var(--color-neutral-solid-gray-420)}
+.about .in>div:last-child{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:32px 64px}
+.links .dads-heading+.dads-list{margin:8px 0 24px}
+.links .dads-list{display:flex;flex-wrap:wrap;gap:0 24px;padding:0;list-style:none}
+
+.work{background:var(--color-key-50)}
+.need{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px 64px}
+.need p{margin-top:16px}.need .dads-button{margin-top:32px}
+.areas,.games{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{border:1px solid var(--color-neutral-solid-gray-420);border-radius:1rem;background:var(--color-neutral-white);padding:24px}
+.areas .card{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 20px;align-content:start}
+.areas svg{width:56px;height:56px;display:block}
+.areas .dads-heading{align-self:center}
+.areas .dads-list{grid-column:1/-1;margin-top:16px}
+
+.job{display:grid;grid-template-columns:208px minmax(0,1fr);gap:8px 40px;padding:32px 0;border-top:1px solid var(--color-neutral-solid-gray-420)}
+.job:last-child{padding-bottom:0}
+.job time{font-weight:700;font-size:1.125rem;line-height:1.6}
+.job p,.job .body>.dads-list{margin-top:12px}
+.dads-disclosure{margin-top:24px}
+.dads-disclosure__content>.dads-heading:not(:first-child){margin-top:32px}
+.dads-disclosure__content>.dads-list,.deck{margin-top:8px}
+.dads-disclosure__summary{font-weight:700;scroll-margin-top:80px}
+.dads-disclosure__back-link:any-link{margin-top:32px}
+.deck+.dads-list{margin-top:16px}
+.src{color:var(--color-neutral-solid-gray-600);font-size:.875rem;white-space:nowrap}
+.deck iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/10;border:1px solid var(--color-neutral-solid-gray-420);margin-top:12px}
+
+.talks{background:var(--color-neutral-solid-gray-50)}
+.talks .dads-table__table{width:100%;background:var(--color-neutral-white)}
+.talks th,.talks td:first-child,.talks td:last-child{white-space:nowrap}
+
+.card .dads-list{list-style-type:disc}
+.play p{margin-top:12px}.play p+.dads-heading{margin-top:40px}
+.games{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 48px}
+.games .card{padding:0;overflow:hidden}
+.games img{display:block;width:100%;height:208px;object-fit:contain;padding:16px;border-bottom:1px solid var(--color-neutral-solid-gray-420)}
+.games .body{padding:16px 20px 20px}.games p{margin-top:8px}.games .dads-list{padding-left:20px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-bottom:48px}
+.duo .dads-list,.dev .dads-list{margin-top:8px}
+
+footer{background:var(--color-neutral-solid-gray-50);border-top:1px solid var(--color-neutral-solid-gray-420)}
+footer.band{padding-block:40px}
+footer ul{display:flex;flex-wrap:wrap;gap:16px 24px;list-style:none;margin:0 0 24px;padding:0}
+footer p{font-size:.875rem;max-width:none}
+
+@media(max-width:1023px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+.band{padding-block:48px}
+.about .in>div:last-child,.need,.job,.duo,.areas{grid-template-columns:minmax(0,1fr);gap:24px}
+.job{gap:4px}.sec{margin-bottom:24px}
+.dads-heading[data-size="57"]{font-size:2.25rem}
+.talks .dads-table,.talks table,.talks tbody{display:block;width:100%}
+.talks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.talks tr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;padding:16px;border-bottom:1px solid var(--color-neutral-solid-gray-420)}
+.talks .dads-table__table tbody td{padding:0;border:0}
+.talks td:nth-child(n+3){grid-column:2}.talks td:empty{display:none}
+.dads-heading[data-size="36"]{font-size:1.75rem;line-height:1.5}
+.dads-heading[data-size="28"]{font-size:1.5rem}
+.dads-disclosure__content{padding-left:0}
+}
+@media(max-width:479px){.games{grid-template-columns:minmax(0,1fr)}}
