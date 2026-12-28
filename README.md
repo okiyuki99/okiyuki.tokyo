@@ -16,6 +16,7 @@
 `index.html` を編集して `main` に push すると反映されます。
 
 - 登壇を追加: `id="talks"` の表の先頭に `<tr>` を1行足す
+- 論文を追加: `id="papers"` の表に `<tr>` を1行足す(新しい順。博士論文は先頭)
 - 更新したら、フッターの更新日も変える
 
 手元で確認: `python3 -m http.server` を実行して <http://localhost:8000> を開く。
