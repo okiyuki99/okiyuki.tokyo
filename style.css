@@ -55,6 +55,7 @@ nav .dads-horizontal-menu{border:0;white-space:nowrap;width:max-content}
 .talks .dads-table__table{width:100%;background:var(--color-neutral-white)}
 .talks th,.talks td:first-child,.talks td:last-child{white-space:nowrap}
 
+.papers .sec+p{margin:-16px 0 24px}
 .papers .dads-table__table{width:100%}
 .papers th,.papers td:nth-child(-n+2){white-space:nowrap}
 .papers td{vertical-align:top}
