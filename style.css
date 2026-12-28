@@ -55,10 +55,15 @@ nav .dads-horizontal-menu{border:0;white-space:nowrap;width:max-content}
 .talks .dads-table__table{width:100%;background:var(--color-neutral-white)}
 .talks th,.talks td:first-child,.talks td:last-child{white-space:nowrap}
 
-.papers .kind{margin-top:0}
-.papers .cite{color:var(--color-neutral-solid-gray-600);font-size:.875rem}
-.awards{padding-top:32px;border-top:1px solid var(--color-neutral-solid-gray-420)}
-.awards .dads-list{margin-top:12px}
+.papers .dads-table__table{width:100%}
+.papers th,.papers td:nth-child(-n+2){white-space:nowrap}
+.papers td{vertical-align:top}
+.papers .cite{width:34%}
+.papers .cite,.papers .note{color:var(--color-neutral-solid-gray-600);font-size:.875rem}
+.papers .note{margin-top:4px}
+.awards{margin-top:32px}
+.awards .dads-list{margin-top:8px;columns:2;column-gap:64px}
+.awards li{break-inside:avoid}
 
 .play{border-top:1px solid var(--color-neutral-solid-gray-420)}
 .card .dads-list{list-style-type:disc}
@@ -81,11 +86,12 @@ footer p{font-size:.875rem;max-width:none}
 .about .in>div:last-child,.need,.job,.duo,.areas{grid-template-columns:minmax(0,1fr);gap:24px}
 .job{gap:4px}.sec{margin-bottom:24px}
 .dads-heading[data-size="57"]{font-size:2.25rem}
-.talks .dads-table,.talks table,.talks tbody{display:block;width:100%}
-.talks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.talks tr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;padding:16px;border-bottom:1px solid var(--color-neutral-solid-gray-420)}
-.talks .dads-table__table tbody td{padding:0;border:0}
-.talks td:nth-child(n+3){grid-column:2}.talks td:empty{display:none}
+.band:is(.talks,.papers) .dads-table,.band:is(.talks,.papers) table,.band:is(.talks,.papers) tbody{display:block;width:100%}
+.band:is(.talks,.papers) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.band:is(.talks,.papers) tr{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;padding:16px;border-bottom:1px solid var(--color-neutral-solid-gray-420)}
+.band:is(.talks,.papers) .dads-table__table tbody td{padding:0;border:0}
+.band:is(.talks,.papers) td:nth-child(n+3){grid-column:2;width:auto}.band:is(.talks,.papers) td:empty{display:none}
+.awards .dads-list{columns:1}
 .dads-heading[data-size="36"]{font-size:1.75rem;line-height:1.5}
 .dads-heading[data-size="28"]{font-size:1.5rem}
 .dads-disclosure__content{padding-left:0}
