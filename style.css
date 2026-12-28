@@ -55,6 +55,10 @@ nav .dads-horizontal-menu{border:0;white-space:nowrap;width:max-content}
 .talks .dads-table__table{width:100%;background:var(--color-neutral-white)}
 .talks th,.talks td:first-child,.talks td:last-child{white-space:nowrap}
 
+.papers .kind{margin-top:0}
+.papers .cite{color:var(--color-neutral-solid-gray-600);font-size:.875rem}
+
+.play{border-top:1px solid var(--color-neutral-solid-gray-420)}
 .card .dads-list{list-style-type:disc}
 .play p{margin-top:12px}.play p+.dads-heading{margin-top:40px}
 .games{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 48px}
