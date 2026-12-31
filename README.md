@@ -7,6 +7,7 @@
 | パス | 内容 |
 |---|---|
 | `index.html` | ページ本体(1ページ) |
+| `books/` | データビジュアライゼーション「茂る本と伸びる根」(1ファイルで完結。サムネイルと SNS 共有用の画像は `img/books.webp` と `img/books-ogp.png`) |
 | `style.css` | 余白・配置・カードなど、このサイト固有のスタイル |
 | `dads/` | [デジタル庁デザインシステム コードスニペット(HTML版)](https://github.com/digital-go-jp/design-system-example-components-html)の CSS(無改変、MIT ライセンス) |
 | `img/` | 画像。`ogp.png` は SNS 共有用(1200×630) |
