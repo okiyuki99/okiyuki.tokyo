@@ -25,7 +25,7 @@ button{font:inherit;min-height:44px;border:1.5px solid var(--ink);background:#ff
 @media(max-width:600px){.time{flex-wrap:wrap;justify-content:space-between;gap:4px 16px}#t{order:3;flex:1 0 100%}}
 .leg{display:flex;flex-wrap:wrap;gap:2px 18px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}.leg i{display:inline-block;width:20px;height:10px;border-radius:2px;margin-right:7px}
 #hero{background:linear-gradient(#fff 0 var(--g,55%),var(--soil) var(--g,55%))}
-#hero .scroll{max-width:1440px;margin:auto}#A{min-width:680px}
+#A{min-width:680px}
 .off{display:none}
 .r{fill:none;stroke-linecap:round;stroke-linejoin:round}.live .r{transition:stroke-dashoffset .17s linear}
 .bk{transform-box:fill-box;transform-origin:50% 90%}.live .bk{animation:drop .42s cubic-bezier(.3,.7,.4,1.15)}
@@ -70,7 +70,7 @@ const X_=(x,y,s,a='')=>`<text x="${f(x)}" y="${f(y)}" ${a}>${s}</text>`;
 const MS=[];H.forEach((h,w)=>[5,10,15,18].forEach(n=>{if(h.length>=n)MS.push([h[n-1],n,w])}));MS.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 
 function draw(){
- const s=$('A'),w=Math.max(680,s.parentNode.clientWidth),wide=w>1000,pl=wide?50:40,pr=wide?76:58,cw=(w-pl-pr)/NM,u=wide?6.3:5.6,gs=60*u+70,gy=gs+6,D=wide?460:380,hh=gy+D+26;
+ const s=$('A'),w=Math.max(680,s.parentNode.clientWidth),wide=w>1000,scr=w>s.parentNode.clientWidth,box=document.querySelector('header .in').getBoundingClientRect(),mL=box.left,mR=s.parentNode.clientWidth-box.right,pl=scr?40:Math.max(38,mL),pr=scr?50:mR,cw=(w-pl-pr)/NM,u=wide?6.3:5.6,gs=60*u+70,gy=gs+6,D=wide?460:380,hh=gy+D+26;
  const X=m=>pl+m*cw,xd=(d,i)=>X((d+.5)/3+(hs(i*5)-.5)*.26),yn=n=>gy+D*n/20;let o='';
  // 1年ごとの帯
  const Y0=[0,8,20,32,44];
@@ -115,10 +115,10 @@ function draw(){
   if(big){// 先端の巻き。大きさと巻き具合は1本ずつ違う
    let a=Math.atan((ey-Y(ex-3))/3),x=ex,y=ey,q=`M${f(x)} ${f(y)}`;const z=.8+hs(i+50)*.5,tw=.045+hs(i+60)*.03;for(let s=0;s<32;s++){const st=2.5*z*(1-s/44);x+=Math.cos(a)*st;y+=Math.sin(a)*st;a-=tw+s*.0118;q+=`L${f(x)} ${f(y)}`}
    o+=at(q,h[n-1]+.5,Math.min(END,h[n-1]+4),1.5)}
-  if(n>=10)o+=`<g class="m" data-a="${h[n-1]+.5}">${X_(ex+4,ey+21,n+'回','style="fill:#f6ebe4;font-weight:700;font-size:15px"')}</g>`});
+  if(n>=10)o+=`<g class="m" data-a="${h[n-1]+.5}">${X_(Math.min(ex+4,w-32),ey+21,n+'回','style="fill:#f6ebe4;font-weight:700;font-size:15px"')}</g>`});
  for(const n of[0,5,10,15,20])o+=X_(pl-10,yn(n)+(n?4:14),n+'回',`text-anchor="end" style="fill:#d9c3b6${wide?'':';font-size:12px'}"`);
  // 月
- for(let m=0;m<NM;m++){const mo=ym(m)[1];if(mo==1||mo==7||(wide&&(mo==4||mo==10))||!m)o+=X_(Y0.includes(m)?X(m)+17:CX(m),48,mo+'月',`${Y0.includes(m)?'':'text-anchor="middle" '}style="fill:#6b5a53"`)}
+ for(let m=0;m<NM;m++){const mo=ym(m)[1];if(mo==1||(mo==7&&(m>2||cw>24))||(wide&&(mo==4||mo==10))||!m)o+=X_(Y0.includes(m)?X(m)+17:CX(m),48,mo+'月',`${Y0.includes(m)?'':'text-anchor="middle" '}style="fill:#6b5a53"`)}
  // 年のスタート線: 空から土の底まで
  Y0.slice(0,4).forEach((m,k)=>{const x=X(m);o+=`<path d="M${f(x)} 8V${f(gs)}" stroke="#231815" stroke-width="2"/><path d="M${f(x)} ${f(gs)}V${f(hh)}" stroke="#f6ebe4" stroke-width="2" stroke-opacity=".75"/><path d="M${f(x)} 8h11l-4 5 4 5h-11Z" fill="#231815"/>`+X_(x+17,26,(2023+k)+'年',`style="font:700 ${wide?22:18}px var(--serif)"`)+(k||!wide?'':X_(x+98,25,'5月から','style="fill:#6b5a53"'))});
  {let q=`M0 ${f(gs+9)}V${f(gs)}`;for(let x=0;x<=w+12;x+=12)q+=`L${x} ${f(gs-1.6-1.8*ns(x/46,3)-.7*ns(x/13,5))}`;o+=`<path d="${q}V${f(gs+9)}Z" fill="#2b1b16"/>`}
